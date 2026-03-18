@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ankur Anand | Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569; 
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-50 font-sans selection:bg-teal-300 selection:text-slate-900 antialiased relative">
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-teal-400 tracking-tighter">
+                AA<span class="text-slate-100"></span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex items-center gap-8">
+                <a href="#about" class="text-sm font-medium text-slate-300 hover:text-teal-400 transition-colors">About</a>
+                <a href="#skills" class="text-sm font-medium text-slate-300 hover:text-teal-400 transition-colors">Skills</a>
+                <a href="#experience" class="text-sm font-medium text-slate-300 hover:text-teal-400 transition-colors">Experience</a>
+                <a href="#projects" class="text-sm font-medium text-slate-300 hover:text-teal-400 transition-colors">Projects</a>
+                <a href="#certificates" class="text-sm font-medium text-slate-300 hover:text-teal-400 transition-colors">Certificates</a>
+                <a href="#contact" class="text-sm font-medium text-slate-300 hover:text-teal-400 transition-colors">Contact</a>
+                <a href="Ankurresume.pdf" download class="px-4 py-2 rounded-md border border-teal-400 text-teal-400 hover:bg-teal-400/10 transition-colors text-sm font-medium flex items-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i> Resume
+                </a>
+            </div>
+
+            <!-- Mobile Nav Toggle -->
+            <button id="mobile-menu-btn" class="md:hidden text-slate-300 hover:text-teal-400">
+                <i data-lucide="menu" id="menu-icon"></i>
+                <i data-lucide="x" id="close-icon" class="hidden"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Nav Menu -->
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-slate-800 shadow-xl border-t border-slate-700 flex flex-col items-center py-6 gap-6">
+            <a href="#about" class="mobile-link text-lg font-medium text-slate-300 hover:text-teal-400 transition-colors">About</a>
+            <a href="#skills" class="mobile-link text-lg font-medium text-slate-300 hover:text-teal-400 transition-colors">Skills</a>
+            <a href="#experience" class="mobile-link text-lg font-medium text-slate-300 hover:text-teal-400 transition-colors">Experience</a>
+            <a href="#projects" class="mobile-link text-lg font-medium text-slate-300 hover:text-teal-400 transition-colors">Projects</a>
+            <a href="#certificates" class="mobile-link text-lg font-medium text-slate-300 hover:text-teal-400 transition-colors">Certificates</a>
+            <a href="#contact" class="mobile-link text-lg font-medium text-slate-300 hover:text-teal-400 transition-colors">Contact</a>
+            <a href="Ankurresume.pdf" download class="mobile-link px-6 py-2 rounded-md border border-teal-400 text-teal-400 hover:bg-teal-400/10 transition-colors text-lg font-medium flex items-center gap-2">
+                <i data-lucide="download" class="w-5 h-5"></i> Resume
+            </a>
+        </div>
+    </nav>
+
+    <!-- Side Social Links (Desktop) -->
+    <div class="hidden md:flex flex-col gap-6 fixed bottom-0 left-10 z-40 after:content-[''] after:w-px after:h-24 after:bg-slate-500 after:mx-auto">
+        <a href="https://github.com/anand199-bit" target="_blank" class="text-slate-400 hover:text-teal-400 hover:-translate-y-1 transition-all">
+            <i data-lucide="github" class="w-5 h-5"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/ankur-anand-3a1910275" target="_blank" class="text-slate-400 hover:text-teal-400 hover:-translate-y-1 transition-all">
+            <i data-lucide="linkedin" class="w-5 h-5"></i>
+        </a>
+    </div>
+
+    <!-- Side Email Link (Desktop) -->
+    <div class="hidden md:flex flex-col gap-6 fixed bottom-0 right-10 z-40 after:content-[''] after:w-px after:h-24 after:bg-slate-500 after:mx-auto">
+        <a href="mailto:ankuranand1435@gmail.com" class="text-slate-400 hover:text-teal-400 hover:-translate-y-1 transition-all font-mono text-sm" style="writing-mode: vertical-rl;">
+           ankuranand1435@gmail.com
+        </a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="min-h-screen flex items-center pt-20 pb-12 px-6 max-w-6xl mx-auto">
+            <div class="max-w-3xl">
+                <p class="text-teal-400 font-mono mb-5 text-lg">Hi, my name is</p>
+                <h1 class="text-5xl md:text-7xl font-bold text-slate-100 mb-4 tracking-tight">
+                    Ankur Anand
+                </h1>
+                <h2 class="text-4xl md:text-6xl font-bold text-slate-400 mb-6 tracking-tight">
+                    Full Stack Software Engineer
+                </h2>
+                <p class="text-lg text-slate-400 mb-10 max-w-2xl leading-relaxed">
+                    I'm a passionate Full Stack Web Developer and B.Tech Computer Science final-year student specializing in building modern and user-friendly web applications. I also enjoy designing creative digital experiences through graphic design. Currently, I'm focused on developing responsive, accessible, and human-centered web products.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#projects" class="px-8 py-4 bg-teal-500 text-slate-900 font-bold rounded-md hover:bg-teal-400 transition-colors flex items-center gap-2">
+                        Check out my work <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="Ankurresume.pdf" download class="px-8 py-4 bg-transparent border-2 border-teal-400 text-teal-400 font-bold rounded-md hover:bg-teal-400/10 transition-colors flex items-center gap-2">
+                        <i data-lucide="download" class="w-5 h-5"></i> Download CV
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 px-6 max-w-6xl mx-auto">
+            <div class="flex items-center gap-3 mb-12">
+                <i data-lucide="user" class="w-8 h-8 text-teal-400"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-100 flex items-center">
+                    About Me
+                    <span class="ml-4 h-[1px] w-32 bg-slate-700 hidden sm:block"></span>
+                </h2>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-start">
+                <div class="text-slate-400 text-lg leading-relaxed space-y-6">
+                    <p>
+                        I am a B.Tech Computer Science final-year student and a passionate Full Stack Web Developer. I have experience in building responsive and user-friendly web applications using modern web technologies. Along with web development, I also work on graphic design to create visually appealing interfaces and digital content. As a fresher, I am eager to apply my skills, learn new technologies, and contribute to innovative projects in the tech industry.
+                    </p>
+                    <p>
+                        <!-- Add any extra about text here if needed -->
+                    </p>
+                </div>
+                <div class="relative group max-w-md mx-auto md:mx-0">
+                    <div class="absolute -inset-1 bg-teal-400 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                    <div class="relative aspect-square bg-slate-800 rounded-lg border border-slate-700 overflow-hidden">
+                        <img src="myphoto.jpeg" alt="Ankur Anand" class="object-cover w-full h-full mix-blend-luminosity hover:mix-blend-normal transition-all duration-500 cursor-pointer" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 px-6 max-w-6xl mx-auto">
+            <div class="flex items-center gap-3 mb-12">
+                <i data-lucide="layers" class="w-8 h-8 text-teal-400"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-100 flex items-center">
+                    My Skills
+                    <span class="ml-4 h-[1px] w-32 bg-slate-700 hidden sm:block"></span>
+                </h2>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4" id="skills-container">
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">C</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">C++</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">React.js</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">Canva</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">Node.js</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">Express.js</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">Python</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">Django</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">MySQL</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">MongoDB</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">Tailwind CSS</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">php</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">github</span></div>
+                <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">Graphic Designing</span></div>
+                 <div class="flex items-center justify-center p-4 bg-slate-800 border border-slate-700 rounded-xl text-slate-300 hover:text-teal-400 hover:border-teal-400 transition-all duration-300 shadow-sm hover:shadow-teal-500/10"><span class="font-mono text-sm">HTML</span></div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 px-6 max-w-4xl mx-auto">
+            <div class="flex items-center gap-3 mb-12">
+                <i data-lucide="briefcase" class="w-8 h-8 text-teal-400"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-100 flex items-center">
+                    Where I've Intern
+                    <span class="ml-4 h-[1px] w-32 bg-slate-700 hidden sm:block"></span>
+                </h2>
+            </div>
+            <div class="space-y-12">
+                
+                <!-- Job 1 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:hidden absolute left-0 top-2 bottom-0 w-px bg-slate-700"></div>
+                    <div class="md:hidden absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-teal-400"></div>
+                    <div class="md:grid md:grid-cols-4 md:gap-8 items-start">
+                        <div class="md:col-span-1 text-slate-400 font-mono text-sm mb-2 md:mb-0 mt-1">July 2025 - Sep 2025</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold text-slate-200 mb-1">
+                                Full Stack Development using MERN stack <span class="text-teal-400">@ Ardent Computech Pvt.Ltd</span>
+                            </h3>
+                            <p class="text-slate-400 mb-4">Led the frontend team in migrating a legacy monolithic application to a modern React/Next.js architecture. Improved site performance by 40% and implemented strict accessibility standards.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">MongoDB</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">express.js</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">Node.js</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">React.js</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:hidden absolute left-0 top-2 bottom-0 w-px bg-slate-700"></div>
+                    <div class="md:hidden absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-teal-400"></div>
+                    <div class="md:grid md:grid-cols-4 md:gap-8 items-start">
+                        <div class="md:col-span-1 text-slate-400 font-mono text-sm mb-2 md:mb-0 mt-1">June 2024 - Aug 2024</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold text-slate-200 mb-1">
+                                Python Development Internship <span class="text-teal-400">@ Octanet Services Pvt.Ltd</span>
+                            </h3>
+                            <p class="text-slate-400 mb-4">Built a functional ATM simulation system with login, deposit, withdraw and transaction module using python. Implemented data persistence using file handling and SQLite3 database for secure record storage.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">Python</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">SQLite</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">OOPs</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">Git</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="relative pl-8 md:pl-0">
+                    <div class="md:hidden absolute left-0 top-2 bottom-0 w-px bg-slate-700"></div>
+                    <div class="md:hidden absolute left-[-4px] top-2 w-2 h-2 rounded-full bg-teal-400"></div>
+                    <div class="md:grid md:grid-cols-4 md:gap-8 items-start">
+                        <div class="md:col-span-1 text-slate-400 font-mono text-sm mb-2 md:mb-0 mt-1">Oct 2025 - Nov 2025</div>
+                        <div class="md:col-span-3">
+                            <h3 class="text-xl font-bold text-slate-200 mb-1">
+                                FULL Stack Development <span class="text-teal-400">@ Navodita Infotech</span>
+                            </h3>
+                            <p class="text-slate-400 mb-4">Built responsive marketing websites and e-commerce platforms for various clients. Handled both frontend development and basic backend integrations.</p>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">JavaScript</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">HTML/CSS</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">PHP</span>
+                                <span class="px-3 py-1 bg-slate-800 text-teal-300 text-xs font-mono rounded-full border border-slate-700">WordPress</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 px-6 max-w-6xl mx-auto">
+            <div class="flex items-center gap-3 mb-12">
+                <i data-lucide="code-2" class="w-8 h-8 text-teal-400"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-100 flex items-center">
+                    Some Things I've Built
+                    <span class="ml-4 h-[1px] w-32 bg-slate-700 hidden sm:block"></span>
+                </h2>
+            </div>
+            
+            <!-- Grid container fix: All 5 projects are inside this single grid div now -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Project 1 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/10 transition-all duration-300 flex flex-col">
+                    <div class="aspect-video overflow-hidden border-b border-slate-700 relative group">
+                        <div class="absolute inset-0 bg-slate-900/60 group-hover:bg-transparent transition-colors duration-300 z-10"></div>
+                        <img src="https://images.unsplash.com/photo-1557821552-17105176677c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="E-Commerce Platform" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-slate-100">E-Commerce Web Application</h3>
+                            <div class="flex gap-3 text-slate-400">
+                                <a href="https://github.com/anand199-bit/E-Commerce-web.git" class="hover:text-teal-400 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                                <a href="#" class="hover:text-teal-400 transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">Built a responsive e-commerce web app using React, Node.js, Express.js, and MongoDB. A full-featured platform with real-time inventory management and an intuitive admin dashboard.</p>
+                        <ul class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-slate-500 mt-auto">
+                            <li>Next.js</li><li>Node.js</li><li>Express.js</li><li>MongoDB</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/10 transition-all duration-300 flex flex-col">
+                    <div class="aspect-video overflow-hidden border-b border-slate-700 relative group">
+                        <div class="absolute inset-0 bg-slate-900/60 group-hover:bg-transparent transition-colors duration-300 z-10"></div>
+                        <img src="portfolio.jpeg" alt="Portfolio Website" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-slate-100">Portfolio Website</h3>
+                            <div class="flex gap-3 text-slate-400">
+                                <a href="#" class="hover:text-teal-400 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                                <a href="#" class="hover:text-teal-400 transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">Developed a personal portfolio website using React and Tailwind CSS Integrated Node.js backend with JWT authentication Used Multer, Nodemailer, and bcryptjs for secure user management.</p>
+                        <ul class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-slate-500 mt-auto">
+                            <li>HTML</li><li>Tailwind CSS</li><li>MongoDB</li><li>Node.js</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/10 transition-all duration-300 flex flex-col">
+                    <div class="aspect-video overflow-hidden border-b border-slate-700 relative group">
+                        <div class="absolute inset-0 bg-slate-900/60 group-hover:bg-transparent transition-colors duration-300 z-10"></div>
+                        <img src="project3rd.jpeg" alt="User Authentication System – Django" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-slate-100">User Auth System</h3>
+                            <div class="flex gap-3 text-slate-400">
+                                <a href="https://github.com/anand199-bit/user-auth-system.git" class="hover:text-teal-400 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                                <a href="#" class="hover:text-teal-400 transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">Developed a secure authentication system using Python Django Implemented login, logout, password reset, and profile update features Used hashed password storage and email verification.</p>
+                        <ul class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-slate-500 mt-auto">
+                            <li>Python</li><li>Django</li><li>Tailwind CSS</li><li>Bootstrap</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Project 4: Omnibrain -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/10 transition-all duration-300 flex flex-col">
+                    <div class="aspect-video overflow-hidden border-b border-slate-700 relative group">
+                        <div class="absolute inset-0 bg-slate-900/60 group-hover:bg-transparent transition-colors duration-300 z-10"></div>
+                        <img src="omnibrai.jpeg" alt="Omnibrain" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1620712943543-bcc4688e7485?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-slate-100">Omnibrain AI Assistant</h3>
+                            <div class="flex gap-3 text-slate-400">
+                                <a href="https://github.com/anand199-bit/omnibrain.git" target="_blank" class="hover:text-teal-400 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                                <a href="#" target="_blank" class="hover:text-teal-400 transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">Omnibrain lets users control their Android devices smoothly using voice and text commands and Automate daily tasks like making calls, sending messages, opening apps, and adjusting system settings with ease.</p>
+                        <ul class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-slate-500 mt-auto">
+                            <li>python</li><li>TensorFlow</li><li>deepspeech</li><li>NLP</li>
+                        </ul>
+                    </div>
+                </div>
+             
+                <!-- Project 5: UPD -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden border border-slate-700 hover:-translate-y-2 hover:shadow-2xl hover:shadow-teal-500/10 transition-all duration-300 flex flex-col">
+                    <div class="aspect-video overflow-hidden border-b border-slate-700 relative group">
+                        <div class="absolute inset-0 bg-slate-900/60 group-hover:bg-transparent transition-colors duration-300 z-10"></div>
+                        <img src="updda.jpeg" alt="Unified Privacy Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://images.unsplash.com/photo-1563206767-5b18f218e8de?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'">
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-xl font-bold text-slate-100">Unified Privacy Dashboard</h3>
+                            <div class="flex gap-3 text-slate-400">
+                                <a href="https://github.com/anand199-bit/unified-privacy-Dashboard.git" target="_blank" class="hover:text-teal-400 transition-colors"><i data-lucide="github" class="w-5 h-5"></i></a>
+                                <a href="#" target="_blank" class="hover:text-teal-400 transition-colors"><i data-lucide="external-link" class="w-5 h-5"></i></a>
+                            </div>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-6 flex-grow">UPD is a dashboard where users can see which applications are accessing their data (such as location, camera, contacts, files, etc.) and manage or revoke those permissions if needed.</p>
+                        <ul class="flex flex-wrap gap-x-3 gap-y-2 font-mono text-xs text-slate-500 mt-auto">
+                            <li>Kotlin</li><li>XML</li><li>SQLite</li><li>Firebase</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div> <!-- Grid closing tag moved here -->
+        </section>
+
+        <!-- Certificates Section (Simplified Small Image Grid) -->
+        <section id="certificates" class="py-24 px-6 max-w-6xl mx-auto">
+            <div class="flex items-center gap-3 mb-12">
+                <i data-lucide="award" class="w-8 h-8 text-teal-400"></i>
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-100 flex items-center">
+                    Certificates
+                    <span class="ml-4 h-[1px] w-32 bg-slate-700 hidden sm:block"></span>
+                </h2>
+            </div>
+            
+            <!-- Chhota Grid: 2 columns mobile pe, 4 columns bade screen par -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                
+                <!-- Certificate 1: Ardent -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="Ardent.jpeg" alt="Ardent Certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <!-- Download Overlay -->
+                        <a href="Ardent.jpeg" download="Ardent_Certificate.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">MERN Stack Development</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">Ardent Computech</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 2: OctaNet -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="OctaNet.jpeg" alt="OctaNet Certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <a href="OctaNet.jpeg" download="OctaNet_Certificate.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">Python Development</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">OctaNet Pvt.ltd</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 3: IIT Patna -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="IITPatna.jpeg" alt="IIT Patna Workshop" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <a href="IITPatna.jpeg" download="IITPatna_Certificate.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">AI/ML Workshop</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">IIT Patna</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 4: Navodita -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="navodita.jpeg" alt="Navodita Certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <a href="navodita.jpeg" download="Navodita_Certificate.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">Full Stack Web Dev</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">Navodita Infotech</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 5: Skill India -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="Skillindia.jpeg" alt="Gen AI Certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <a href="Skillindia.jpeg" download="GenAI_Certificate.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">Gen AI</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">Google Cloud</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 6: Cyber -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="cyber.jpeg" alt="Cyber Security Certificate" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <a href="cyber.jpeg" download="CyberSecurity_Certificate.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">Cyber Security</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">Slythrin Pvt.Ltd</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 7: IIT Kharagpur -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="IITkharagpur.jpeg" alt="IIT Kharagpur GES" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <a href="IITkharagpur.jpeg" download="IITKharagpur_Certificate.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">GES 2023</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">IIT Kharagpur</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 8: Book Cover -->
+                <div class="group relative rounded-xl overflow-hidden border border-slate-700 bg-slate-800 shadow-lg hover:border-teal-400 transition-all duration-300">
+                    <div class="aspect-[4/3] relative overflow-hidden">
+                        <img src="Bookcover.jpeg" alt="Graphic Design Portfolio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <a href="Bookcover.jpeg" download="BookCover_Design.jpeg" class="absolute inset-0 bg-slate-900/60 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center">
+                            <i data-lucide="download" class="w-8 h-8 text-teal-400 mb-2"></i>
+                            <span class="text-xs font-mono text-teal-400">Download</span>
+                        </a>
+                    </div>
+                    <div class="p-3 bg-slate-800 border-t border-slate-700">
+                        <h3 class="text-xs font-bold text-slate-200 truncate">Book Cover Design</h3>
+                        <p class="text-[10px] text-teal-400 font-mono truncate">Graphic Design</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <!-- Contact Section -->
+        <section id="contact" class="py-32 px-6 max-w-3xl mx-auto text-center">
+            <p class="text-teal-400 font-mono mb-4 text-sm tracking-widest uppercase">What's Next?</p>
+            <h2 class="text-4xl md:text-5xl font-bold text-slate-100 mb-6">Get In Touch</h2>
+            <p class="text-slate-400 text-lg mb-10">
+                My inbox is always open. Whether you have a question, a project proposal, or just want to say hi, I'll try my best to get back to you!
+            </p>
+            
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST" class="text-left bg-slate-800 p-8 rounded-2xl border border-slate-700 shadow-xl">
+                
+                <!-- Web3Forms Access Key (Yahan apni key dalein) -->
+                <input type="hidden" name="access_key" value="451feab0-14e2-49a6-82da-6e53a8b0d5a2">
+                <!-- Optional: Email ka subject kaisa aayega -->
+                <input type="hidden" name="subject" value="New Contact Message from Portfolio">
+
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-slate-400 text-sm font-mono mb-2" for="name">Name</label>
+                        <input type="text" id="name" name="name" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-teal-400 transition-colors" placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-slate-400 text-sm font-mono mb-2" for="email">Email</label>
+                        <input type="email" id="email" name="email" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-teal-400 transition-colors" placeholder="john@example.com">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-slate-400 text-sm font-mono mb-2" for="contactNo">Contact No.</label>
+                    <input type="tel" id="contactNo" name="contactNo" required class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-teal-400 transition-colors" placeholder="+1 (555) 000-0000">
+                </div>
+                <div class="mb-8">
+                    <label class="block text-slate-400 text-sm font-mono mb-2" for="message">Message</label>
+                    <textarea id="message" name="message" required rows="5" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-slate-200 focus:outline-none focus:border-teal-400 transition-colors resize-none" placeholder="Your message here..."></textarea>
+                </div>
+                
+                <div class="flex flex-col items-center">
+                    <button type="submit" id="submit-btn" class="w-full md:w-auto px-8 py-4 bg-teal-500 text-slate-900 font-bold rounded-md hover:bg-teal-400 transition-colors flex items-center justify-center gap-2">
+                        <i data-lucide="send" class="w-5 h-5"></i> Send Message
+                    </button>
+                    
+                    <p id="form-success-msg" class="hidden text-teal-400 mt-4 font-mono text-sm animate-pulse">
+                        Message sent successfully! I'll get back to you soon.
+                    </p>
+                </div>
+            </form>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-8 text-center text-slate-500 font-mono text-sm border-t border-slate-800">
+        <div class="flex justify-center gap-6 mb-4 md:hidden">
+            <a href="https://github.com/anand199-bit" class="hover:text-teal-400"><i data-lucide="github" class="w-5 h-5"></i></a>
+            <a href="https://www.linkedin.com/in/ankur-anand-3a1910275" target="_blank" class="hover:text-teal-400"><i data-lucide="linkedin" class="w-5 h-5"></i></a>
+        </div>
+        <p>
+            <a href="https://github.com/anand199-bit" class="hover:text-teal-400 transition-colors">
+                Designed & Built by Ankur Anand
+            </a>
+        </p>
+        <p class="mt-2 text-xs opacity-60">© <span id="current-year"></span> All Rights Reserved.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Dynamic Year in Footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('bg-transparent', 'py-6');
+                navbar.classList.add('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+            } else {
+                navbar.classList.add('bg-transparent', 'py-6');
+                navbar.classList.remove('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // Close mobile menu when a link is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    toggleMenu();
+                }
+            });
+        });
+
+        // Contact Form Submission with Web3Forms AJAX
+        const contactForm = document.getElementById('contact-form');
+        const successMsg = document.getElementById('form-success-msg');
+        const submitBtn = document.getElementById('submit-btn');
+
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            // Change button text while sending
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i data-lucide="loader" class="w-5 h-5 animate-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            const data = new FormData(contactForm);
+            
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: contactForm.method,
+                    body: data,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    // Show success message
+                    successMsg.textContent = "Message sent successfully! I'll get back to you soon.";
+                    successMsg.classList.remove('hidden', 'text-red-400');
+                    successMsg.classList.add('text-teal-400');
+                    
+                    // Reset form fields
+                    contactForm.reset();
+                } else {
+                    // Show error message
+                    successMsg.textContent = "Oops! There was a problem submitting your form.";
+                    successMsg.classList.remove('hidden', 'text-teal-400');
+                    successMsg.classList.add('text-red-400');
+                }
+            } catch (error) {
+                successMsg.textContent = "Oops! There was a problem submitting your form.";
+                successMsg.classList.remove('hidden', 'text-teal-400');
+                successMsg.classList.add('text-red-400');
+            }
+            
+            // Restore button
+            submitBtn.innerHTML = originalBtnHtml;
+            submitBtn.disabled = false;
+            lucide.createIcons();
+            
+            // Hide message after 5 seconds
+            setTimeout(() => {
+                successMsg.classList.add('hidden');
+            }, 5000);
+        });
+    </script>
+</body>
